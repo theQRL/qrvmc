@@ -800,8 +800,9 @@ TEST(cpp, example_host_get_block_hash_range)
         return qrvmc::bytes64{host_interface->get_block_hash(context.get(), number)};
     };
 
+    // A block hash is 64 bytes: the upper half is part of it, not zero padding.
     constexpr auto expected_hash =
-        0xb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5f_bytes64;
+        0xb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5f_bytes64;
 
     EXPECT_EQ(get_block_hash(300, 299), expected_hash);
     EXPECT_EQ(get_block_hash(300, 44), expected_hash);

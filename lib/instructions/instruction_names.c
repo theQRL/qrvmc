@@ -38,7 +38,7 @@ static const char* const zond_names[256] = {
     /* 0x1e */ "CLZ",
     /* 0x1f */ NULL,
     /* 0x20 */ "KECCAK256",
-    /* 0x21 */ NULL,
+    /* 0x21 */ "KECCAK512",
     /* 0x22 */ NULL,
     /* 0x23 */ NULL,
     /* 0x24 */ NULL,
