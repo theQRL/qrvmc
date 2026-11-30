@@ -14,14 +14,24 @@ and this project adheres to [Semantic Versioning].
   [EIP-1153](https://eips.ethereum.org/EIPS/eip-1153), which go-qrl has in
   Zond. They are the last two members of `qrvmc_host_interface`, after
   `access_storage`, and pure virtual methods of `qrvmc::HostInterface`, so
-  every Host has to implement them. A key follows the zero-extension
-  convention of storage keys and a value is 64 bytes. The Host starts every
+  every Host has to implement them. A key and a value are 64 bytes each, as
+  in the account storage. The Host starts every
   transaction with the transient storage empty and reverts its changes
   together with the rest of the state of a call that did not succeed.
   The ABI version stays 3 until the next release, so the loader does not
   yet tell apart a Host built against older headers, whose interface table
   ends before the new methods a VM may call. Hosts and VMs must be built
   against the same headers.
+- The Host interface follows the 512-bit state format go-qrl has since
+  [cyyber/go-qrl@8d15acf](https://github.com/cyyber/go-qrl/commit/8d15acf)
+  and [cyyber/go-qrl@1b8d476](https://github.com/cyyber/go-qrl/commit/1b8d476).
+  No type changes, only what the 64 bytes hold. A storage or transient
+  storage key is the whole 64-byte value: a VM passes all 512 bits of the
+  operand, and a Host must not drop the upper 32 bytes, which it could when
+  a key was 32 bytes, zero-extended. `get_code_hash` returns the Keccak-512
+  hash of the code, and `get_block_hash` the Keccak-512 hash of the block
+  header, each filling the 64 bytes, where both were a 32-byte hash in the
+  lower half.
 
 ### Added
 
@@ -40,6 +50,11 @@ and this project adheres to [Semantic Versioning].
   instruction set: it costs 5 gas and replaces the top stack item with the
   number of its leading zero bits. The count is over the 512-bit word, so it
   is 512 for zero and 256 more than the EIP's for a value below 2^256.
+- `OP_KECCAK512` (`0x21`) in `<qrvmc/instructions.h>` and in the Zond
+  instruction tables, as in go-qrl's instruction set: like `KECCAK256` it
+  takes the offset and the size of a memory range and pushes one item, the
+  whole 64-byte Keccak-512 hash. Its base cost is 60 gas, before the 12 gas
+  for each 64-byte word hashed and the cost of the memory expansion.
 - `qrvmc::MockedAccount::transient_storage`, which `MockedHost` reads and
   writes in its new Host methods. `MockedHost` does not model transactions:
   clear the map to start another one. The example Host implements the

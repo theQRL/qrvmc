@@ -137,4 +137,11 @@ TEST(instructions, zond_hard_fork)
     EXPECT_EQ(s[OP_CLZ].stack_height_required, 1);
     EXPECT_EQ(s[OP_CLZ].stack_height_change, 0);
     EXPECT_EQ(sn[OP_CLZ], std::string{"CLZ"});
+
+    // KECCAK512 instruction of go-qrl's 512-bit state format
+    static_assert(OP_KECCAK512 == 0x21);
+    EXPECT_EQ(s[OP_KECCAK512].gas_cost, 60);
+    EXPECT_EQ(s[OP_KECCAK512].stack_height_required, 2);
+    EXPECT_EQ(s[OP_KECCAK512].stack_height_change, -1);
+    EXPECT_EQ(sn[OP_KECCAK512], std::string{"KECCAK512"});
 }

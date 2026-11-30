@@ -152,9 +152,10 @@ public:
         const auto distance = static_cast<std::uint64_t>(current_block_number) -
                               static_cast<std::uint64_t>(number);
 
+        // The made-up hash fills the 64 bytes, as the Keccak-512 hash of a block header does.
         return distance <= block_hash_history ?
-                   0xb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5f_bytes64 :
-                   0x0000000000000000000000000000000000000000000000000000000000000000_bytes64;
+                   0xb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5fb10c8a5f_bytes64 :
+                   qrvmc::bytes64{};
     }
 
     void emit_log(const qrvmc::address& addr,
