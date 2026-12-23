@@ -63,10 +63,13 @@ and this project adheres to [Semantic Versioning].
 ### Fixed
 
 - `MockedHost::access_account` reports as always warm the addresses of the
-  Zond precompiles only, `Q01` to `Q07`, which are the ones go-qrl puts in
-  the access list of every transaction. It did so for `Q08` and `Q09` too,
-  where go-qrl has no precompile, so the first access to either was 2500 gas
-  cheaper in a VM run on `MockedHost` than in go-qrl.
+  Zond precompiles only, `Q01` to `Q08`, which are the ones go-qrl puts in
+  the access list of every transaction. `Q08` is the SHA-512 precompile
+  go-qrl has since
+  [cyyber/go-qrl@2262b29](https://github.com/cyyber/go-qrl/commit/2262b29).
+  It did so for `Q09` too, where go-qrl has no precompile, so the first
+  access to it was 2500 gas cheaper in a VM run on `MockedHost` than in
+  go-qrl.
 
 ## [3.0.0] — 2026-10-25
 
